@@ -276,8 +276,8 @@ const staffLoginSchema = z.object({
 
 const LOGIN_TIMEOUT_MS = 12_000;
 const DEMO_CREDENTIALS = {
-  usuario: 'demo_portfolio',
-  password: 'DoroDemo2026!',
+  usuario: 'admin',
+  password: '12345678',
 };
 
 function getHttpLoginErrorMessage(status, result) {
@@ -455,7 +455,11 @@ export default function StaffLogin() {
             <div style={{ paddingTop: '30px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <aside className="staff-login-demo" aria-labelledby="staff-demo-title">
                 <p id="staff-demo-title" className="staff-login-demo-title">Cuenta demo para portafolio</p>
-                <p className="staff-login-demo-copy">Acceso restringido para explorar el sistema interno. Las operaciones de escritura están protegidas por autorización del backend.</p>
+                <p className="staff-login-demo-copy">
+                  Accede como administrador para explorar las funcionalidades del sistema interno de D’oro Fashion System.
+                  <br />
+                  
+                </p>
                 <button
                   type="button"
                   className="staff-login-demo-button"
@@ -480,10 +484,7 @@ export default function StaffLogin() {
                 ) : 'Ingresar'}
               </button>
 
-              <div className="rounded-[2px] border border-[var(--border-gold-25)] bg-[var(--gold-08)] p-3 text-left text-xs text-[var(--noir-soft)]">
-                <p className="font-semibold text-[var(--noir)]">¿No recuerdas tu contraseña actual?</p>
-                <p className="mt-1">Contacta al área de sistemas para solicitar un restablecimiento de contraseña.</p>
-              </div>
+            
             </div>
           </form>
         </div>

@@ -9,15 +9,15 @@ D'oro Fashion System is a full-stack retail platform that connects a customer-fa
 
 ### Internal Management Demo
 
-Explore the internal management interface using a restricted portfolio account.
+Explore the internal management interface using the administrator account configured for the portfolio demo.
 
 - [Open Staff Demo](https://doro-fashion-system.vercel.app/staff/login)
-- **Demo user:** `demo_portfolio`
-- **Password:** `DoroDemo2026!`
-- **Access:** Restricted portfolio account
+- **Demo user:** `admin`
+- **Password:** `12345678`
+- **Access:** Administrator
 - **Available modules:** Dashboard, Sales, Inventory, Fulfillment, Receiving, Customers, and Suppliers
 
-> The demo account is intended for portfolio exploration. Write operations are restricted by backend authorization, and the demo account cannot change its own password.
+> The demo uses the existing administrator account so visitors can explore the internal workflows presented in this portfolio.
 
 ## Project Overview
 
@@ -252,7 +252,7 @@ The current strategy combines native Node.js regression suites with executed man
 - **Database:** Neon PostgreSQL, with separate pooled runtime and direct migration connections.
 - **File uploads:** Cloudinary, configured entirely through environment variables.
 
-No private credentials, tokens, connection strings, or private service URLs are committed to this documentation. The credentials shown above belong exclusively to the restricted public portfolio demo account.
+No private tokens, connection strings, or private service URLs are committed to this documentation. The administrator credentials shown above are published intentionally for the live portfolio demo.
 
 ## Screenshots
 
