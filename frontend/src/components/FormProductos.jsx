@@ -1,5 +1,5 @@
 //formulario para crear un nuevo producto en el sistema, se publican directamente en tienda
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { api } from "../services/api";
 import Modal from "./Modal";
 import Input from "./Input";
@@ -7,6 +7,16 @@ import Boton from "./Boton";
 import ModalConfirmacion from "./ModalConfirmacion";
 import { CATEGORIAS_PERMITIDAS, DEPARTAMENTOS_PERMITIDOS } from "../constants/categorias";
 import { isProductImageWithinSizeLimit } from "../services/cloudinaryClient";
+
+const tomarSnapshot = (estado) => {
+  const copia = { ...estado };
+
+  copia.imagenes = (copia.imagenes || []).map((img) =>
+    img instanceof File ? img.name : img
+  );
+
+  return JSON.stringify(copia);
+};
 
 export default function FormProductos({ data, onGuardar, onCancelar, isOpen }) {
   const [formData, setFormData] = useState({
@@ -41,16 +51,6 @@ export default function FormProductos({ data, onGuardar, onCancelar, isOpen }) {
 
   const [confirmarDescartar, setConfirmarDescartar] = useState(false);
   const [estadoOriginal, setEstadoOriginal] = useState("");
-
-  const tomarSnapshot = (estado) => {
-    const copia = { ...estado };
-
-    copia.imagenes = (copia.imagenes || []).map((img) =>
-      img instanceof File ? img.name : img
-    );
-
-    return JSON.stringify(copia);
-  };
 
   useEffect(() => {
     let inicial;
@@ -90,7 +90,7 @@ export default function FormProductos({ data, onGuardar, onCancelar, isOpen }) {
     setAlertaGeneral("");
   }, [data]);
 
-  const handleIntentarCerrar = () => {
+  const handleIntentarCerrar = useCallback(() => {
     const estadoActual = tomarSnapshot(formData);
 
     if (estadoActual !== estadoOriginal) {
@@ -98,7 +98,7 @@ export default function FormProductos({ data, onGuardar, onCancelar, isOpen }) {
     } else {
       onCancelar();
     }
-  };
+  }, [formData, estadoOriginal, onCancelar]);
 
   useEffect(() => {
     api
@@ -120,9 +120,7 @@ export default function FormProductos({ data, onGuardar, onCancelar, isOpen }) {
   }, [
     isOpen,
     confirmarDescartar,
-    formData,
-    estadoOriginal,
-    onCancelar,
+    handleIntentarCerrar,
   ]);
 
   const handleProveedorChange = (e) => {

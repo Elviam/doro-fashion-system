@@ -1,10 +1,19 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { getRoleCode, hasAnyPermission, hasPermission, normalizeAuthenticatedUser } from '../src/utils/accessControl.js'
 import { hasPageAccess } from '../src/utils/permissionMapper.js'
 
+const reabastecimientoSource = await readFile(new URL('../src/pages/Reabastecimiento.jsx', import.meta.url), 'utf8')
 const admin = { role: 'ADMIN', accountType: 'STAFF', permissions: [] }
 const bodeguero = { role: 'BODEGUERO', accountType: 'STAFF', permissions: ['inventory:read', 'fulfillment:read', 'recepciones:read'] }
+
+test('replenishment requests products with the staff session and does not replace missing costs with zero', () => {
+  assert.match(reabastecimientoSource, /import \{ staffApi \} from "\.\.\/services\/api"/)
+  assert.match(reabastecimientoSource, /staffApi\s*\.\s*get\("\/products"\)/)
+  assert.doesNotMatch(reabastecimientoSource, /Number\(producto\.precioCompra\)\s*\|\|\s*0/)
+  assert.match(reabastecimientoSource, /stockRequerido:\s*Math\.max\(0, ideal - stockActual\)/)
+})
 
 test('ADMIN has presentation access to all replenishment sections despite stale permissions', () => {
   assert.equal(getRoleCode(admin), 'ADMIN')

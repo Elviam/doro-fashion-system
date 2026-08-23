@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { api } from "../services/api";
+import { staffApi } from "../services/api";
 import useTitulo from "../hooks/useTitulo";
 import Encabezado from "../components/Encabezado";
 import Tarjetas from "../components/Tarjetas";
@@ -13,21 +13,26 @@ function obtenerVariantesBajas(producto) {
     : [];
 
   const minimo = Number(producto.stockMinimo ?? 0);
-  const ideal = Number(producto.stockIdeal) || 0;
+  const ideal = Number(producto.stockIdeal);
+  const precioCompra = Number(producto.precioCompra);
 
   return inventario
-    .map((v) => ({
-      id: `${producto.id}-${v.talla}`,
-      productoId: producto.id,
-      sku: producto.sku,
-      nombre: producto.nombre,
-      talla: v.talla,
-      stockActual: v.stock ?? 0,
-      stockMinimo: minimo,
-      stockIdeal: ideal,
-      stockRequerido: ideal - (v.stock ?? 0),
-      precioCompra: Number(producto.precioCompra) || 0,
-    }))
+    .map((v) => {
+      const stockActual = Number(v.stock ?? 0);
+
+      return {
+        id: `${producto.id}-${v.talla}`,
+        productoId: producto.id,
+        sku: producto.sku,
+        nombre: producto.nombre,
+        talla: v.talla,
+        stockActual,
+        stockMinimo: minimo,
+        stockIdeal: ideal,
+        stockRequerido: Math.max(0, ideal - stockActual),
+        precioCompra,
+      };
+    })
     .filter((fila) => fila.stockActual <= fila.stockMinimo);
 }
 export default function Reabastecimiento() {
@@ -39,7 +44,7 @@ export default function Reabastecimiento() {
 
   useEffect(() => {
     setCargando(true);
-    api
+    staffApi
       .get("/products")
       .then((result) => {
         const items =
